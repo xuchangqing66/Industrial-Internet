@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/detail.css') }}" />
+    <title>文件上传漏洞-图表详情页</title>
+</head>
+<body>
+    <h1>文件上传漏洞-图表详细对比图</h1>
+    <section class="mainbox">
+        <div class="maibox-left">
+            <div class="box-clear">
+                <button class="clear" id="before">清洗前</button>
+            </div>
+            <div class="div-before"></div>
+        </div>
+        <div class="mainbox-center"></div>
+        <div class="mainbox-right">
+            <div class="box-clear">
+                <button class="clear" id="after">清洗后</button>
+            </div>
+            <div class="div-after"></div>
+        </div>
+    </section>
+</body>
+
+    <script src="{{ url_for('static', filename='js/flexible.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/echarts.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/detail-mr-ajax.js') }}"></script>
+</html>

@@ -1,0 +1,364 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+li {
+  list-style: none;
+}
+
+@font-face {
+  font-family: electronicFont;
+  src: url(../font/DS-DIGIT.TTF);
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow-x: hidden;/*左右溢出的隐藏起来*/
+    background-color:#f3f6f5;
+
+}
+  
+header {
+  position: relative;
+  height: 1.25rem;
+}
+
+header h1 {
+  font-size: 0.475rem;
+  color: #000;
+  text-align: center;
+  line-height: 1rem;
+}
+
+header .showTime {
+  position: absolute;
+  top: 0;
+  right: 0.375rem;
+  line-height: 0.9375rem;
+  font-size: 0.25rem;
+  color: rgba(0,0,0, 0.7);
+  font-weight: bolder;
+}
+
+.mainbox {
+  min-width: 1024px;
+  max-width: 1920px;
+  padding: 0.125rem 0.125rem 0;
+  display: flex;
+}/*页面主体盒子*/
+
+.mainbox .column {
+  flex: 3;/*横向比例为3:5:3*/
+}
+
+.column{
+  position: relative;
+}
+
+.mainbox .column:nth-child(2) {
+  flex: 5;
+  margin: 0 0.125rem 0.1875rem;
+  overflow: hidden;
+}
+
+.panel {
+  position: relative;
+  height: 3.875rem;
+  border: 0.0125rem solid rgba(25, 186, 139, 0.17) ;
+  /*background: rgba(255, 255, 255, 0.04) url(../images/line\(1\).png);*/
+  background:white url(../images/line.png);
+  padding: 0 0.1875rem 0.5rem;
+  margin-bottom: 0.1875rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+}
+
+.panel h2 {
+  height: 0.6rem;
+  line-height: 0.6rem;
+  text-align: center;
+  color: #000;
+  font-size: 0.25rem;
+  font-weight: bolder;
+  cursor: default;
+}
+
+.panel h2 a {
+  margin: 0 0.1875rem;
+  text-decoration: underline;
+  color:black;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: bolder;
+}
+
+.panel h2 a:hover {
+  margin: 0 0.1875rem;
+  text-decoration: underline;
+  color:black;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: bolder;
+  color:#0056b3;
+}
+
+.panel .chart {
+  height: 3rem;
+}
+
+.no {
+  background:#f3f6f5;
+  text-align: center;
+  position: relative;
+  padding-left: 0.0625rem;
+  padding-right: 0.0625rem;
+}
+
+.no .no-hd {
+  position: relative;
+  border: .0125rem solid rgba(25, 186, 139, 0.17);
+}
+
+.no .no-hd::before {
+  content: "";
+  position: absolute;
+  width: .375rem;
+  height: .125rem;
+  border-top: .025rem solid #02a6b5;
+  border-left: .025rem solid #02a6b5;
+  top: 0;
+  left: 0;
+}
+
+.no .no-hd::after {
+  content: "";
+  position: absolute;
+  width: .375rem;
+  height: .125rem;
+  border-bottom: .025rem solid #02a6b5;
+  border-right: .025rem solid #02a6b5;
+  right: 0;
+  bottom: 0;
+}
+
+.no .no-hd ul {
+  display: flex;
+}
+
+.no .no-hd ul li {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  height: 1rem;
+  line-height: 1rem;
+  font-size: 0.875rem;
+  color: #ffeb7b;
+  padding: 0.05rem 0;
+  font-family: electronicFont;
+  font-weight: bold;
+}
+
+.no .no-hd ul li:first-child::after {
+  content: "";
+  position: absolute;
+  height: 50%;
+  width: .0125rem;
+  background: rgba(255, 255, 255, 0.2);
+  right: 0;
+  top: 25%;
+}
+
+.no .no-bd ul {
+  display: flex;
+}
+
+.no .no-bd ul li {
+  flex: 1;
+  height: 0.5rem;
+  line-height: 0.5rem;
+  text-align: center;
+  font-size: 0.225rem;
+  color: rgba(255, 255, 255, 0.7);
+  padding-top: 0.125rem;
+}
+
+.map {
+  position: relative;
+  height: 10.125rem;
+  align-items:center;
+  padding-left: 0.0625rem;
+  padding-right: 0.0625rem;
+}
+
+.map .chart {
+  position: relative;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  height: 10.125rem;
+  width: 100%;
+}
+
+.map .map1,
+.map .map2,
+.map .map3 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6.475rem;
+  height: 6.475rem;
+  background: url(../images/map.png) no-repeat;
+  background-size: 100% 100%;
+  opacity: 0.3;
+}
+
+.map .map2 {
+  width: 8.0375rem;
+  height: 8.0375rem;
+  background-image: url(../images/lbx.png);
+  opacity: 0.8;
+  animation: rotate 15s linear infinite;
+  z-index: 2;
+  opacity: 0.8;
+}
+
+.map .map3 {
+  width: 7.075rem;
+  height: 7.075rem;
+  background-image: url(../images/jt.png);
+  animation: rotate1 10s linear infinite;
+  opacity: 0.9;
+}
+
+/*图片旋转动画*/
+@keyframes rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+@keyframes rotate1 {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+@media screen and (max-width: 1024px) {
+  html {
+    font-size: 42px !important;
+  }
+}
+@media screen and (min-width: 1920) {
+  html {
+    font-size: 80px !important;
+  }
+}
+
+.search-box{
+  display:flex;
+  background-color:#f3f6f5;
+}
+
+.search-txt{
+  flex:1;
+  height:0.78rem;
+  box-sizing:border-box;
+  outline:none;
+  border-top-left-radius: 0.375rem;
+  border-bottom-left-radius: 0.3125rem;
+  background-color: white;
+  color:black;
+  font-size: .30rem;
+  line-height: .625rem;
+  font-style:initial;
+  border:none;
+  padding:0 .25rem;
+  transition: 0.5s;
+}
+
+.search-btn{
+  height:0.78rem;
+  width:19%;
+  padding:0 0.375rem;
+  border:none;
+  box-sizing:border-box;
+  background-color: #1a73e8;
+  color:#fff;
+  font-size:0.3rem;
+  border-top-right-radius: 0.3125rem;
+  border-bottom-right-radius: 0.3125rem;
+  cursor: pointer;
+}
+
+.search-btn:hover{
+  color:#fff;
+  background-color: #0056b3;
+  transform: scale(1.05);
+  transition: 0.2s;
+}
+
+h2{
+
+  cursor: pointer;
+}
+
+.btn1{
+  height:32%;
+  width:80%;
+  padding:0 0.375rem;
+  border:none;
+  box-sizing:border-box;
+  background-color: #1a73e8;
+  color:#fff;
+  font-size: 0.3rem;
+  border-radius: 0.3125rem;
+  cursor: pointer;
+  margin: 0.0625rem;
+  margin-left: 50%;
+  translate: -50%;
+}
+
+.btn{
+  height:60%;
+  width:15%;
+  border:none;
+  box-sizing:border-box;
+  background-color: #1a73e8;
+  color:#fff;
+  font-size:0.190rem;
+  border-radius: 0.3125rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.btn:hover,.btn1:hover{
+  color:#fff;
+  background-color: #0056b3;
+  transform: scale(1.05);
+  transition: 0.2s;
+}
+
+.show {
+  display: none;
+  width: 81%;
+  font-size: 0.3125rem;
+  background-color:rgb(0,0,0,0.1);
+  padding:0.0625rem;
+  border-color:rgb(0,0,0,0.8);
+  border-width: 0.0625rem;
+  color:#fff;
+  border-bottom-left-radius: 0.375rem;
+  border-bottom-right-radius: 0.375rem;
+  padding:0 0.375rem;
+  min-height: 0.625rem;
+  z-index: 999;
+}
+

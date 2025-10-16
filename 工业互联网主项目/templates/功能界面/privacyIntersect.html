@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/privacyIntersect.css') }}">
+    <title>隐私求交</title>
+</head>
+<body>
+    <div class="task-container">
+        
+        <div class="step-section">
+            <div class="title">
+                <p>隐私求交</p>
+            </div>
+            <div class="step-item">
+                <span class="step-number">1</span>
+                <span class="step-title">step1: 数据引入、处理与发送</span>
+            </div>
+            <div class="user-upload-container">
+                <div class="user-upload">
+                    <label>机构1上传：</label>
+                    <input type="file" accept=".csv" multiple id="user1File">
+                </div>
+                <div class="user-upload">
+                    <label>机构2上传：</label>
+                    <input type="file" accept=".csv" multiple id="user2File">
+                </div>
+                <div class="user-upload">
+                    <label>机构3上传：</label>
+                    <input type="file" accept=".csv" multiple id="user3File">
+                </div>
+                <div class="user-upload">
+                    <label>机构4上传：</label>
+                    <input type="file" accept=".csv" multiple id="user4File">
+                </div>
+                <div class="user-upload">
+                    <label>机构5上传：</label>
+                    <input type="file" accept=".csv" multiple id="user5File">
+                    <button id="hashBtn">哈希之后并导出为csv文件</button>
+                </div>
+                <div class="user-upload">
+                    <label>机构6上传：</label>
+                    <input type="file" accept=".csv" multiple id="user6File">
+                    <button id="fetchBtn">发送给服务器</button>
+                </div>
+            </div>
+        </div>
+        <div class="step-section">
+            <div class="step-item">
+                <span class="step-number">2</span>
+                <span class="step-title">step2: 基本配置与求出交集</span>
+            </div>
+            <div class="config-item">
+                <div class="input-group">
+                    <div>
+                        <label>求交结果名称：</label>
+                        <input type="text" placeholder="请输入内容">
+                    </div>
+                    <div>
+                        <label>求交结果格式：</label>
+                        <select id="resultFormat" class="result-format">
+                            <option value="csv">CSV</option>
+                            <option value="excel">Excel</option>
+                            <option value="json">JSON</option>
+                        </select>
+                    </div>
+                    
+                </div>
+            </div>
+            
+        </div>
+        <button id="nextBtn">求出交集并导出</button>
+    </div>
+    <script src="{{ url_for('static', filename='js/privacyIntersect.js') }}"></script>
+</body>
+</html>

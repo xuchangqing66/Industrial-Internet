@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>匿踪查询</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hiddenQuery.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <!-- 引入 SheetJS 库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>匿踪查询</h1>
+        <div class="query-section">
+            <form id="queryForm">
+                <div class="form-group">
+                    <label for="queryCondition">查询条件:</label>
+                    <input type="text" id="queryCondition" name="queryCondition">
+                    <label for="queryKey">查询关键词:</label>
+                    <input type="text" id="queryKey" name="queryKey" required>
+                    <label for="queryKey">参与机构:</label>
+                    <input type="text" id="joinClub" name="joinClub">
+                    <label for="queryKey">设备名称:</label>
+                    <input type="text" id="deviceName" name="deviceName">
+                    <label for="queryKey">设备使用率:</label>
+                    <input type="text" id="deviceUsageRate" name="deviceUsageRate">
+                    <label for="queryKey">设备状态:</label>
+                    <input type="text" id="deviceStatus" name="deviceStatus">
+                </div>
+                <button type="submit">查询</button>
+            </form>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>参与机构</th>
+                    <th>任务ID</th>
+                    <th>被查询资源ID</th>
+                    <th>被查询资源名</th>
+                    <th>资源信息</th>
+                    <th>查询关键词</th>
+                    <th>查询时间</th>
+                    <th>任务耗时</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="resultTableBody">
+                <!-- 查询结果将插入这里 -->
+            </tbody>
+        </table>
+    </div>
+    <script>
+        document.getElementById('queryForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const queryKey = document.getElementById('queryKey').value;
+
+            // AES 加密
+            const keyHex = '{{ key_hex }}';  // 使用传递过来的密钥十六进制字符串
+            const key = CryptoJS.enc.Hex.parse(keyHex);
+            const iv = CryptoJS.lib.WordArray.random(16);
+            const encrypted = CryptoJS.AES.encrypt(queryKey, key, {
+                iv: iv,
+                padding: CryptoJS.pad.Pkcs7,
+                mode: CryptoJS.mode.CBC
+            });
+
+            // 分离 IV 和加密数据
+            const encryptedQuery = {
+                iv: iv.toString(),
+                ciphertext: encrypted.toString()
+            };
+
+            console.log('Encrypted query:', encryptedQuery); // 打印加密后的查询数据
+
+            // 模拟查询匿名化，添加随机噪声
+            const noise = Math.random().toString(36).substring(7);
+            const anonymizedQuery = {
+                queryKey: encryptedQuery,
+                noise: noise
+            };
+
+            // 发送查询请求
+            try {
+                const response = await fetch('/api/query', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(anonymizedQuery) // 发送的 JSON 数据
+                });
+
+                const data = await response.json();
+
+                const resultTableBody = document.getElementById('resultTableBody');
+                resultTableBody.innerHTML = '';
+
+                // 检查 data 是否包含 results 属性
+                if (data && data.results) {
+                    // AES 解密
+                    const keyHex = '{{ key_hex }}';  // 使用传递过来的密钥十六进制字符串
+                    const key = CryptoJS.enc.Hex.parse(keyHex);
+
+                    // 处理返回的加密结果
+                    data.results.forEach(item => {
+                        const encryptedData = CryptoJS.enc.Base64.parse(item.encryptedResult); // 修改为 Base64 解析
+                        const iv = CryptoJS.enc.Hex.parse(item.iv); // 从服务器端获取 IV
+                        const decrypted = CryptoJS.AES.decrypt({ ciphertext: encryptedData }, key, {
+                            iv: iv,
+                            padding: CryptoJS.pad.Pkcs7,
+                            mode: CryptoJS.mode.CBC
+                        });
+                        const decryptedString = decrypted.toString(CryptoJS.enc.Utf8);
+
+                        console.log('Received encrypted result:', item.encryptedResult); // 打印接收到的加密结果
+                        console.log('Decrypted string:', decryptedString); // 打印解密后的字符串
+
+                        try {
+                            const decryptedResult = JSON.parse(decryptedString);
+                            const row = `<tr>
+                                <td>${decryptedResult.institution}</td>
+                                <td>${decryptedResult.taskId}</td>
+                                <td>${decryptedResult.resourceId}</td>
+                                <td>${decryptedResult.resourceName}</td>
+                                <td>${decryptedResult.resourceInfo}</td>
+                                <td>${queryKey}</td>
+                                <td>${item.queryTime}</td>
+                                <td>${item.taskDuration}</td>
+                                <td><button id="outputBtn" onclick="exportToExcel()">导出</button></td>
+                            </tr>`;
+                            resultTableBody.innerHTML += row;
+                        } catch (error) {
+                            console.error('JSON parse error:', error);
+                            console.error('Decrypted string:', decryptedString);
+                        }
+                    });
+                } else {
+                    console.error('Invalid response data:', data);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        });
+
+        // 导出 Excel 函数
+        function exportToExcel() {
+            const table = document.querySelector('table');
+            const wb = XLSX.utils.table_to_book(table, { sheet: "Sheet1" });
+            XLSX.writeFile(wb, "查询结果.xlsx");
+        }
+    </script>
+</body>
+
+</html>

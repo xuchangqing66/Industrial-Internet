@@ -1,0 +1,84 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f6f5;
+    margin: 0;
+    padding: 1vw;
+}
+.container {
+    max-width: 100vw; /* 调整最大宽度，适应不同屏幕 */
+    margin: 0 auto; /* 水平居中 */
+    background-color: white;
+    padding: 1vw;
+    border-radius: 1vw; /* 更大的圆角 */
+    box-shadow: 0 0 0.8vw rgba(0, 0, 0, 0.3); /* 更明显的阴影 */
+}
+h1 {
+    text-align: center;
+    color: #000; /* 深色文字，增加视觉对比 */
+    margin-bottom: 3.5vh; /* 增加底部间距 */
+}
+.query-section {
+    margin-bottom: 2.6vh; /* 增加底部间距 */
+}
+.form-group {
+    margin-bottom: 3vh; /* 增加底部间距 */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center; /* 垂直居中 */
+}
+label {
+    display: block;
+    margin-bottom: 0.518vw; /* 增加底部间距 */
+    margin-right: 0.518vw;
+    font-weight: bold;
+    color: #000; /* 深色文字 */
+    font-size: 1.3vw;
+    flex: 0 0 auto;
+}
+input {
+    padding: 0.622vw; /* 增加内边距 */
+    border: 0.1vw solid #ccc;
+    border-radius: 0.415vw; /* 更大的圆角 */
+    font-size: 1vw; /* 增大字体 */
+    margin-bottom: 0.518vw;
+    margin-right: 0.9vw; /* 保持不变 */
+    flex: 1 1 calc(25% - 0.259vw); /* 相应调整宽度计算 */
+    max-width: calc(25% - 0.259vw);
+    box-sizing: border-box; /* 确保 padding 和 border 包含在 width 内 */
+}
+button {
+    padding: 0.8vw;
+    background-color: #007BFF;
+    color:#FFF;
+    border: none;
+    border-radius: 1vw; /* 更大的圆角 */
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.25vw;
+    font-weight: bold;
+}
+button:hover {
+    color:#000;
+    background-color: #007BFF;
+    transition: 0.2s;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 3.5vh; /* 增加顶部间距 */
+}
+th, td {
+    border: 0.1vw solid #ccc;
+    padding: 0.8vw; /* 增加内边距 */
+    text-align: center;
+    font-size: 1.1vw; /* 增大字体 */
+}
+th {
+    background-color: #F2F2F2;
+    color: #000; /* 深色文字 */
+}
+
+#outputBtn{
+    font-size: 1vw;
+}

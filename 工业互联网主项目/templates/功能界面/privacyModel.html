@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工业数据隐私建模系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/privacyModel.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/font-awesome/all.min.css') }}">
+    <!--<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.css">-->
+</head>
+<body>
+    <div class="container">
+        <div class="title">
+            <p>隐私建模</p>
+        </div>
+        <div class="main-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">实时监控</div>
+                    <div class="status-indicator" style="background: #4CAF50;"></div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="realtimeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">数据上传</div>
+                </div>
+                <div class="file-upload-group">
+                    <label for="fileInput" class="file-upload-label">
+                        <i class="fas fa-upload"></i> 选择文件
+                    </label>
+                    <input type="file" id="fileInput" accept=".xlsx" class="file-input">
+                    <button id="uploadButton" class="upload-button">
+                        <i class="fas fa-cloud-upload-alt"></i> 导入训练样本
+                    </button>
+                </div>
+                <div class="card-centre">
+                    <div class="card-title">模型训练进度</div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="trainingProgress" style="width: 0%">
+                        <div class="progress-text">0% - 等待开始</div>
+                    </div>
+                </div>
+                <button id="startButton" class="start-button">
+                    <i class="fas fa-play"></i> 开始隐私建模流程
+                </button>
+            </div>
+
+            <div class="card" id="resultCard">
+                <div class="card-header">
+                    <div class="card-title">建模结果</div>
+                </div>
+                <div class="result-content" id="resultContent"></div>
+            </div>
+
+            <div class="card" id="chartContainer">
+                <div class="card-header">
+                    <div class="card-title">模型性能对比</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="modelComparisonChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chart.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/privacyModel.js') }}"></script>
+</body>
+</html>

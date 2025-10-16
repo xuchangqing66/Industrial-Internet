@@ -1,0 +1,163 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f0f2f5;
+}
+
+.task-container {
+    width: 90vw; /* 容器宽度占视口宽度80% */
+    margin: 0.6vh auto; /* 垂直间距用vh，水平居中 */
+    padding: 1vh; /* 内边距用vh */
+}
+
+.title {
+    padding-bottom: 1.5vh;
+    text-align: center;
+    font-size: 2vw;
+    font-weight:bold;
+}
+
+.step-section {
+    padding: 1.5vw;
+    background: white;
+    border-radius: 1vw;
+    box-shadow: 0 0.6vw 1.2vw rgba(0,0,0,0.2);
+    margin-bottom: 3vh; /* 步骤模块底部间距用vh */
+}
+
+.step-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5vh; /* 步骤内元素间距用vh */
+}
+
+.step-number {
+    width: 2vw; /* 圆形步骤号宽度用vw */
+    height: 2vw; /* 高度用vw保持圆形 */
+    background-color: #007bff;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1vw; /* 右侧间距用vw */
+    font-size: 1.65vw; /* 数字字体大小用vw */
+}
+
+.step-title {
+    font-size: 1.65vw; /* 步骤标题字体大小用vw */
+}
+.user-upload-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 两列，等宽分布 */
+    grid-template-rows: repeat(3, auto); /* 三行，高度自适应 */
+    gap: 2vh 2vw; /* 行间距 2vh，列间距 2vw */
+    margin: 2vh 0;
+}
+.user-upload {
+    display: flex;
+    flex-direction: column;
+    margin: 1vh 0;
+}
+
+
+.config-item {
+    margin: 1.5vh 0; /* 上传区/配置项 垂直间距用vh */
+}
+
+
+.user-upload label {
+    margin-bottom: 0.5vh;
+    font-size: 1.2vw;
+}
+
+.config-item label {
+    display: block;
+    margin-bottom: 0.8vh; /* 标签下方间距用vh */
+    font-size: 1.3vw; /* 标签字体大小用vw */
+}
+
+input[type="file"] {
+    padding: 0.8vh; /* 输入框内边距用vh */
+    width: 40vw; /* 输入框宽度用vw */
+    border: 1px solid #ddd;
+    border-radius: 0.6vw;
+    font-size: 1.2vw; /* 输入框字体大小用vw */
+}
+
+input[type="text"] {
+    padding: 0.8vh; /* 输入框内边距用vh */
+    width: 40vw; /* 输入框宽度用vw */
+    border: 1px solid #ddd;
+    border-radius: 0.6vw;
+    font-size: 1.26vw; /* 输入框字体大小用vw */
+    margin-top: 1vh;
+}
+
+input[type="file"]::-webkit-file-upload-button {
+    -webkit-appearance: none;
+    border-radius: 0.6vw;
+    box-shadow: none;
+    background-color:#1a73e8;
+    color:white;
+    cursor: pointer;
+}
+
+input[type="file"]::-webkit-file-upload-button:hover {
+    background-color:#0066b3;
+    transform: scale(1.05);
+}
+
+.input-group {
+    margin: 3vh auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 两列，等宽分布 */
+    grid-template-rows: auto; /* 一行，高度自适应 */
+    gap: 2vh 2vw; /* 行间距 2vh，列间距 2vw */
+}
+
+
+
+#hashBtn,#fetchBtn {
+    display: block;
+    padding: 1vh 2vw; /* 按钮垂直内边距用vh，水平用vw */
+    width: 95%;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 0.6vw;
+    cursor: pointer;
+    font-size: 1.2vw; /* 按钮字体大小用vw */
+    margin-top: 2vh;    /* 左右自动外边距 */
+}
+
+#nextBtn {
+    display: block;
+    padding: 1vh 2vw; /* 按钮垂直内边距用vh，水平用vw */
+    width: 100%;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 0.6vw;
+    cursor: pointer;
+    font-size: 1.6vw; /* 按钮字体大小用vw */
+    margin: 0 auto;    /* 左右自动外边距 */
+}
+
+button:hover {
+    background-color: #0066b3;
+    transform: scale(1.01);
+}
+
+#resultFormat{
+    padding: 0.8vh; /* 输入框内边距用vh */
+    width: 40vw; /* 输入框宽度用vw */
+    border: 1px solid #ddd;
+    border-radius: 0.6vw;
+    font-size: 1.3vw; /* 输入框字体大小用vw */
+    margin-top: 1vh;
+}

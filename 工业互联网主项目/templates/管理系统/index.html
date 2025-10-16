@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- ===== 引入 ===== -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+        
+        <title>匿隐而行管理系统</title>
+    </head>
+    <body id="body-pd">
+        <div class="l-navbar" id="navbar">
+            <nav class="nav">
+                <div>
+                    <div class="nav__brand">
+                        <ion-icon name="menu-outline" class="nav__toggle" id="nav-toggle"></ion-icon>
+                        <p class="nav__logo">匿隐而行管理系统</p>
+                    </div>
+                    <div class="nav__list">
+                        <a href="..\safeFilter.html" class="nav__link active" target="myiframe">
+                            <ion-icon name="filter-outline" class="nav__icon"></ion-icon>
+                            <span class="nav__name">安全过滤</span>
+                        </a>
+
+                        <a href="..\privacyModel.html" class="nav__link">
+                            <ion-icon name="home-outline" class="nav__icon"></ion-icon>
+                            <span class="nav__name">隐私建模</span>
+                        </a>
+
+                        <a href="..\hiddenQuery.html" class="nav__link">
+                            <ion-icon name="search-outline" class="nav__icon"></ion-icon>
+                            <span class="nav__name">匿踪查询</span>
+                        </a>
+
+                        <a href="..\privacyIntersect.html" class="nav__link">
+                            <ion-icon name="color-filter-outline" class="nav__icon"></ion-icon>
+                            <span class="nav__name">隐私求交</span>
+                        </a>
+
+                        <a href="..\machineForget.html" class="nav__link">
+                            <ion-icon name="trash-outline" class="nav__icon"></ion-icon>
+                            <span class="nav__name">机器遗忘</span>
+                        </a>
+                        
+                        <div  class="nav__link collapse">
+                            <ion-icon name="folder-outline" class="nav__icon"></ion-icon>
+                            <span class="nav__name">项目详情</span>
+
+                            <ion-icon name="chevron-down-outline" class="collapse__link"></ion-icon>
+                            <ul class="collapse__menu">
+                                <a href="..\detail-ul.html" class="collapse__sublink">敏感词分析<br></a>
+                                <a href="..\detail-ur.html" class="collapse__sublink">XSS攻击方式分析<br></a>
+                                <a href="..\detail-ml.html" class="collapse__sublink">SQL注入<br></a>
+                                <a href="..\detail-mr.html" class="collapse__sublink">文件上传漏洞<br></a>
+                            </ul>
+                        </div>
+
+                        <div class="nav__link collapse">
+                            <ion-icon name="person-outline" class="nav__icon"></ion-icon>
+                            <span class="nav__name">用户</span>
+
+                            <ion-icon name="chevron-down-outline" class="collapse__link"></ion-icon>
+
+                            <ul class="collapse__menu">
+                                <a href=".\incomplete.html" class="collapse__sublink">用户信息<br></a>
+                                <a href=".\incomplete.html" class="collapse__sublink">更改密码<br></a>
+                                <a href=".\incomplete.html" class="collapse__sublink">更改信息<br></a>
+                            </ul>
+                        </div>
+                        <a href=".\incomplete.html" class="nav__link">
+                            <ion-icon name="settings-outline" class="nav__icon"></ion-icon>
+                            <span class="nav__name">设置</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav__link" id="td">
+                <!--<a href=".\incomplete" class="nav__link">-->
+                    <ion-icon name="log-out-outline" class="nav__icon"></ion-icon>
+                    <span class="nav__name">退出登陆</span>
+                <!--</a>-->
+                </div>
+            </nav>
+        </div>
+
+        <iframe scrolling="auto" name="myFrame" id="myFrame" src="..\safeFilter.html"></iframe>
+
+        <!-- ===== 引入icon ===== -->
+        <script src="https://unpkg.com/ionicons@5.1.2/dist/ionicons.js"></script>
+        
+        <!-- ===== 引入js ===== -->
+        <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+        <!--<script src="assets/js/flexible.js"></script>-->
+    </body>
+</html>

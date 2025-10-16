@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>敏感词与恶意代码过滤统计</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/safeFilter.css') }}" />
+  </head>
+
+  <body>
+    <header>
+      <h1>敏感词与恶意代码过滤统计</h1>
+      <div class="showTime">当前时间：0000年00月00-0时00分00秒</div>
+      <script>
+        //当前时间的显示
+        var t = null;
+        t = setTimeout(time, 1000); //開始运行
+        function time() {
+          clearTimeout(t); //清除定时器
+          dt = new Date();
+          var y = dt.getFullYear();
+          var mt = dt.getMonth() + 1;
+          var day = dt.getDate();
+          var h = dt.getHours(); //获取时
+          var m = dt.getMinutes(); //获取分
+          var s = dt.getSeconds(); //获取秒
+          document.querySelector(".showTime").innerHTML =
+            "当前时间：" +
+            y +
+            "年" +
+            mt +
+            "月" +
+            day +
+            "-" +
+            h +
+            "时" +
+            m +
+            "分" +
+            s +
+            "秒";
+          t = setTimeout(time, 1000); //设定定时器，循环运行
+        }
+      </script>
+    </header>
+    <section class="mainbox">
+      <div class="column">
+        <div class="panel bar"><!--公共面板样式-->
+          <h2>
+            敏感词分析 <a id ='a1' >清洗前</a>
+            <a id="a2">清洗后</a>
+            <button class="btn" id="ul">详情</button>
+          </h2>
+          <div class="chart"></div>
+          <div class="panel-footer"></div>
+        </div>
+        <div class="panel line">
+          <h2>SQL注入 <a id="b1">清洗前</a>
+            <a id="b2">清洗后</a>
+            <button class="btn" id="ml">详情</button>
+          </h2>
+          <div class="chart"></div>
+          <div class="panel-footer"></div>
+        </div>
+        <div class="panel pie" id="btn">
+          <h2>网络使用人群-年龄分布</h2>
+          <div class="chart"></div>
+          <div class="panel-footer"></div>
+        </div>
+      </div>
+      <div class="column">
+        <div class="no">
+          <div class="search-box">
+            <input type="text" class="search-txt" placeholder="匿隐而行，刻不容缓">
+            <button class="search-btn">查询</button>
+          </div>
+        </div>
+        <div class="map" id="map">
+          <div class="show"></div>
+          <div class="chart"></div>
+          <div class="map1"></div>
+          <div class="map2"></div>
+          <div class="map3"></div>
+        </div>
+      </div>
+      <div class="column">
+        <div class="panel bar1">
+          <h2>XSS攻击方式分析 <a id="c1">清洗前</a>
+            <a id="c2">清洗后</a>
+            <button class="btn" id="ur">详情</button>
+          </h2>
+          <div class="chart"></div>
+          <div class="panel-footer"></div>
+        </div>
+        <div class="panel line1">
+          <h2>文件上传漏洞 <a id="d1">清洗前</a>
+            <a id="d2">清洗后</a>
+            <button class="btn" id="mr">详情</button>
+          </h2>
+          <div class="chart"></div>
+          <div class="panel-footer"></div>
+        </div>
+        <div class="panel pie1" id="btn">
+          <h2>数据导入与清洗</h2>
+          <div>
+            <input class="btn1" type="file" id="upfile" name="upfile" placeholder="请输入导入文件" />
+          </div>
+          <button class="btn1" id="input">数据集导入</button>
+          <button class="btn1" id="clean">数据集清洗</button>
+          <div class="panel-footer"></div>
+        </div>
+      </div>
+    </section>
+    <script src="{{ url_for('static', filename='js/flexible.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jQuery.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/echarts.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/safeFilter-ajax.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/safeFilter-querry.js') }}"></script>
+  </body>
+
+</html>
+

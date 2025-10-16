@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>匿隐而行-登录界面</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <!--有网才能用-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+</head>
+
+<body>
+    <div class="content">
+        <div class="introduce">
+            <div class="introduce-content">
+                <p class="tips animate__animated animate__slideInLeft" ondragstart="return false;";>
+                    匿隐而行<br>
+                    构建工业互联网数据可信流通新范式<br>
+                </p>
+            </div>
+
+        </div>
+        <div class="form-wrapper animate__animated animate__slideInRight">
+            <div class="login-form">
+                <h1 ondragstart="return false;">Login</h1>
+                <span class="login-tips" ondragstart="return false;">
+                    匿隐而行，刻不容缓
+                </span>
+                <div class="divider">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="form" ondragstart="return false;">
+                    <div class="input-wrapper" >
+                        <span class="input-tips">账号</span>
+                        <input type="text" class="ipt" id="username" name="loginname" placeholder="请输入您的账号">
+                    </div>
+                    <div class="input-wrapper">
+                        <span class="input-tips">密码</span>
+                        <input type="password" class="ipt" id="password" placeholder="请输入您的密码">
+                    </div>
+                    <div class="other-setting">
+                        <div class="rem-pwd">
+                            <input type="checkbox">
+                            <span>记住我</span>
+                        </div>
+                        <span class="forget-pwd">
+                            忘记密码？
+                        </span>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </div>
+                <span class="register" ondragstart="return false;">还没有注册？创建帐户</span>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="{{ url_for('static', filename='js/login-ajax.js') }}"></script>
+<script src="{{ url_for('static', filename='js/jQuery.js') }}"></script>
+</html>

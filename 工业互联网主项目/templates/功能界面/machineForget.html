@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工业互联网机器遗忘系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/machineForget.css') }}">
+    <script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+</head>
+<body>
+    <div class="container">
+        <h1 class="neon-effect">工业互联网机器遗忘系统</h1>
+
+        <div class="main-section">
+            <div class="time-card original">
+                <h3>完全重训练时间</h3>
+                <div class="time-value" id="retrain-time">--</div>
+                <div class="time-chart">
+                    <canvas id="retrainTimeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="input-section">
+                <p>输入要遗忘的数据索引（0 - 4999）：</p>
+                <input type="number" id="数据索引" placeholder="请输入0-4999之间的数字" min="0" max="4999">
+                <button onclick="forgetData()" class="forget-btn">遗忘数据</button>
+                <button onclick="showEfficiency()" class="efficiency-btn" id="efficiencyBtn" style="display: none;">查看效率分析</button>
+                <div id="结果"></div>
+            </div>
+
+            <div class="time-card new">
+                <h3>机器遗忘时间</h3>
+                <div class="time-value" id="forget-time">--</div>
+                <div class="time-chart">
+                    <canvas id="forgetTimeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="comparison-section" style="display: none;">
+            <div class="chart-container">
+                <h2>数据特征对比</h2>
+                <canvas id="dataComparisonChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h2>特征重要性分析</h2>
+                <canvas id="importanceChart"></canvas>
+            </div>
+
+            <div class="accuracy-section">
+                <h2>模型性能分析</h2>
+                <div class="accuracy-cards">
+                    <div class="accuracy-card">
+                        <h3>完全重训练准确率</h3>
+                        <div class="accuracy-value" id="retrain-accuracy">--</div>
+                    </div>
+                    <div class="accuracy-card">
+                        <h3>机器遗忘准确率</h3>
+                        <div class="accuracy-value" id="forget-accuracy">--</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 效率分析模态框 -->
+    <div id="efficiencyModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>效率提升分析</h2>
+            <div class="efficiency-info">
+                <div class="efficiency-value">
+                    <h3>时间效率提升</h3>
+                    <span id="timeEfficiencyValue">--</span>
+                </div>
+                <div class="efficiency-value">
+                    <h3>准确率对比</h3>
+                    <span id="accuracyComparisonValue">--</span>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="efficiencyChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let retrainChart = null;
+        let forgetChart = null;
+        let dataChart = null;
+        let importanceChart = null;
+        let efficiencyChart = null;
+
+        function createTimeChart(ctx, label, data, color) {
+            return new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: Array(10).fill(''),
+                    datasets: [{
+                        label: label,
+                        data: Array(10).fill(data).map(v => v + Math.random() * v * 0.1),
+                        borderColor: color,
+                        backgroundColor: color.replace('1)', '0.1)'),
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: { display: false },
+                        y: { display: false }
+                    },
+                    elements: {
+                        point: { radius: 0 }
+                    }
+                }
+            });
+        }
+
+        function forgetData() {
+            const 数据索引 = document.getElementById('数据索引').value;
+            if (!数据索引 || 数据索引 < 0 || 数据索引 > 4999) {
+                document.getElementById('结果').innerHTML = '请输入0-4999之间的有效数据索引。';
+                return;
+            }
+
+            fetch('/forget', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    '数据索引': parseInt(数据索引)
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.错误信息) {
+                    document.getElementById('结果').innerHTML = `错误：${data.错误信息}`;
+                } else {
+                    document.getElementById('结果').innerHTML = data.消息;
+                    updateDisplay(data.deleted_info);
+                }
+            })
+            .catch(error => {
+                document.getElementById('结果').innerHTML = `错误：${error.message}`;
+            });
+        }
+
+        function updateDisplay(info) {
+            // 更新时间显示
+            document.getElementById('retrain-time').textContent = `${info.retrain_time.toFixed(2)}ms`;
+            document.getElementById('forget-time').textContent = `${info.forget_time.toFixed(2)}ms`;
+
+            // 显示效率提升按钮
+            document.getElementById('efficiencyBtn').style.display = 'block';
+
+            // 更新时间趋势图
+            if (retrainChart) {
+                retrainChart.destroy();
+            }
+            if (forgetChart) {
+                forgetChart.destroy();
+            }
+
+            retrainChart = createTimeChart(
+                document.getElementById('retrainTimeChart').getContext('2d'),
+                '重训练时间',
+                info.retrain_time,
+                'rgba(14, 165, 233, 1)'
+            );
+
+            forgetChart = createTimeChart(
+                document.getElementById('forgetTimeChart').getContext('2d'),
+                '遗忘时间',
+                info.forget_time,
+                'rgba(248, 113, 113, 1)'
+            );
+
+            // 显示对比部分
+            document.getElementById('comparison-section').style.display = 'block';
+
+            // 更新数据对比图表
+            const dataCtx = document.getElementById('dataComparisonChart').getContext('2d');
+            if (dataChart) {
+                dataChart.destroy();
+            }
+            dataChart = new Chart(dataCtx, {
+                type: 'bar',
+                data: {
+                    labels: info.features,
+                    datasets: [
+                        {
+                            label: '原始特征值',
+                            data: info.original_features,
+                            backgroundColor: 'rgba(147, 197, 253, 0.2)',
+                            borderColor: 'rgba(147, 197, 253, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '完全重训练预测',
+                            data: info.retrain_pred,
+                            backgroundColor: 'rgba(14, 165, 233, 0.2)',
+                            borderColor: 'rgba(14, 165, 233, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '机器遗忘预测',
+                            data: info.forget_pred,
+                            backgroundColor: 'rgba(248, 113, 113, 0.2)',
+                            borderColor: 'rgba(248, 113, 113, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '最优值',
+                            data: info.optimal_values,
+                            backgroundColor: 'rgba(34, 197, 94, 0.2)',
+                            borderColor: 'rgba(34, 197, 94, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // 更新特征重要性图表
+            const importanceCtx = document.getElementById('importanceChart').getContext('2d');
+            if (importanceChart) {
+                importanceChart.destroy();
+            }
+            importanceChart = new Chart(importanceCtx, {
+                type: 'radar',
+                data: {
+                    labels: info.features,
+                    datasets: [
+                        {
+                            label: '完全重训练特征重要性',
+                            data: info.retrain_importance,
+                            backgroundColor: 'rgba(14, 165, 233, 0.2)',
+                            borderColor: 'rgba(14, 165, 233, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '机器遗忘特征重要性',
+                            data: info.forget_importance,
+                            backgroundColor: 'rgba(248, 113, 113, 0.2)',
+                            borderColor: 'rgba(248, 113, 113, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // 更新准确率显示
+            document.getElementById('retrain-accuracy').textContent =
+                `${(info.retrain_accuracy * 100).toFixed(2)}%`;
+            document.getElementById('forget-accuracy').textContent =
+                `${(info.forget_accuracy * 100).toFixed(2)}%`;
+        }
+
+        function showEfficiency() {
+            const modal = document.getElementById('efficiencyModal');
+            const retrainTime = parseFloat(document.getElementById('retrain-time').textContent);
+            const forgetTime = parseFloat(document.getElementById('forget-time').textContent);
+            const retrainAcc = parseFloat(document.getElementById('retrain-accuracy').textContent);
+            const forgetAcc = parseFloat(document.getElementById('forget-accuracy').textContent);
+
+            const timeEfficiency = ((retrainTime - forgetTime) / retrainTime * 100).toFixed(2);
+            const accDiff = (forgetAcc - retrainAcc).toFixed(2);
+
+            document.getElementById('timeEfficiencyValue').textContent = `提升 ${timeEfficiency}%`;
+            document.getElementById('accuracyComparisonValue').textContent =
+                `${accDiff >= 0 ? '提升' : '下降'} ${Math.abs(accDiff)}%`;
+
+            // 显示模态框
+            modal.style.display = 'block';
+
+            // 创建效率对比图表
+            const effCtx = document.getElementById('efficiencyChart').getContext('2d');
+            if (efficiencyChart) {
+                efficiencyChart.destroy();
+            }
+            efficiencyChart = new Chart(effCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['训练时间 (ms)', '模型准确率 (%)'],
+                    datasets: [
+                        {
+                            label: '完全重训练',
+                            data: [retrainTime, retrainAcc],
+                            backgroundColor: 'rgba(14, 165, 233, 0.2)',
+                            borderColor: 'rgba(14, 165, 233, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '机器遗忘',
+                            data: [forgetTime, forgetAcc],
+                            backgroundColor: 'rgba(248, 113, 113, 0.2)',
+                            borderColor: 'rgba(248, 113, 113, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // 关闭模态框的事件处理
+            const span = document.getElementsByClassName('close')[0];
+            span.onclick = function() {
+                modal.style.display = 'none';
+            }
+
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

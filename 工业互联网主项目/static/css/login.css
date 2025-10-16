@@ -1,0 +1,228 @@
+@charset "UTF-8";
+@font-face {
+  font-family: Butler_Light;
+  font-weight: 700;
+  src: url(./asset/font/Butler_Light.otf) format("truetype");
+  text-rendering: optimizeLegibility;
+}
+@font-face {
+  font-family: Butler_Black;
+  font-weight: 700;
+  src: url(./asset/font/Butler_Black.otf) format("truetype");
+  text-rendering: optimizeLegibility;
+}
+* {
+  padding: 0;
+  margin: 0;
+  font-family: Butler_Light;
+}
+
+body {
+  font-weight: bolder;
+  color:#000;
+  overflow-x: hidden;/*左右溢出的隐藏起来*/
+  width: 100vw;
+  height: 100vh;
+  background-color: #f3f6f5;
+  background-size: 100% 100%;
+}
+
+.content {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+}
+.content .introduce {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  position: relative;
+}
+.content .introduce .introduce-content .tips {
+  margin: 20px 0;
+  font-size: 35px;
+  position: absolute;
+  left: 20%;
+  top: 40%;
+  transform: translateY(-50%);
+  font-family: Butler_Black;
+}
+.content .form-wrapper {
+  width: 50%;
+  height: 100%;
+  position: absolute;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20% 10%;
+  box-sizing: border-box;
+  background: white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 16px;
+}
+.content .form-wrapper .login-form {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+.content .form-wrapper .login-form h1 {
+  font-size: 55px;
+  margin-bottom: 20px;
+}
+.content .form-wrapper .login-form .login-tips {
+  font-size: 20px;
+}
+
+/*分隔线*/
+.content .form-wrapper .login-form .divider {
+  width: 100%;
+  margin: 20px 0;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/*定义分隔线*/
+.content .form-wrapper .login-form .divider .line {
+  display: inline-block;
+  flex: 1;
+  height: 1px;
+  background-color: #000;
+}
+
+.content .form-wrapper .login-form .form .input-wrapper {
+  width: 100%;
+  height: 60px;
+  color: #000;
+  margin: 20px 0 50px 0;
+}
+.content .form-wrapper .login-form .form .input-wrapper span {
+  display: inline-block;
+  margin-bottom: 5px;
+}
+.content .form-wrapper .login-form .form .input-wrapper .ipt {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  border: 2px solid #000;
+  padding: 10px 0 10px 30px;
+  box-sizing: border-box;
+  background-color: transparent;
+  outline: none;
+  color: #000;
+  font-size: 20px;
+}
+.content .form-wrapper .login-form .form .input-wrapper .ipt:focus {
+  border: 3.5px solid #000;
+}
+
+input:focus::placeholder {
+  opacity: 0; /* 隐藏占位符 */
+}
+
+/*定义了输入框的占位符文本颜色（在用户尚未输入内容时显示的提示文本），确保在不同浏览器中占位符的颜色统一为黑色*/
+.content .form-wrapper .login-form .form .input-wrapper .ipt::-webkit-input-placeholder {
+  /* 使用webkit内核的浏览器 */
+  color: #000;
+}
+.content .form-wrapper .login-form .form .input-wrapper .ipt:-moz-placeholder {
+  /* Firefox版本4-18 */
+  color: #000;
+}
+.content .form-wrapper .login-form .form .input-wrapper .ipt::-moz-placeholder {
+  /* Firefox版本19+ */
+  color: #000;
+}
+.content .form-wrapper .login-form .form .input-wrapper .ipt:-ms-input-placeholder {
+  /* IE浏览器 */
+  color: #000;
+}
+.content .form-wrapper .login-form .form .other-setting {
+  display: flex;
+  justify-content: space-between;
+}
+.content .form-wrapper .login-form .form .other-setting .rem-pwd {
+  cursor: pointer;
+}
+
+.content .form-wrapper .login-form .form .other-setting .forget-pwd {
+  cursor: pointer;
+}
+.content .form-wrapper .login-form .form .other-setting .forget-pwd:hover {
+  color:#007BFF
+}
+
+
+.content .form-wrapper .login-form .form .btn{
+  width: 100%;
+  height: 50px;
+  border: 0;
+  background-color: #1a73e8;
+  border-radius: 5px;
+  color: #fff;
+  text-align: center;
+  margin: 50px 0;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.content .form-wrapper .login-form .form .btn:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+.content .form-wrapper .login-form .register {
+  color: #000;
+  cursor: pointer;
+}
+
+.content .form-wrapper .login-form .register:hover {
+  color:#0056b3;
+}
+
+@media (max-width: 768px) {
+  .content .introduce {
+    display: none;
+  }
+  .content .form-wrapper {
+    width: 100%;
+  }
+  .content .form-wrapper .login-form .divider {
+    margin: 10px 0;
+  }
+  .content .form-wrapper .login-form .other-login {
+    margin: 10px 0;
+  }
+  .content .form-wrapper .login-form .form .btn {
+    margin: 20px 0;
+  }
+}
+
+/*输入框默认值的样式，适配于不同浏览器*/
+input::-webkit-input-placeholder {
+	/* WebKit, Blink, Edge */
+	color: rgba(0, 0, 0, 0.3) !important;
+  font-size: 16px !important;
+}
+input:-moz-placeholder {
+	/* Mozilla Firefox 4 to 18 */
+	color: rgba(0, 0, 0, 0.3) !important;
+  font-size: 16px !important;
+}
+input::-moz-placeholder {
+	/* Mozilla Firefox 19+ */
+	color: rgba(0, 0, 0, 0.3) !important;
+  font-size: 16px !important;
+}
+input:-ms-input-placeholder {
+	/* Internet Explorer 10-11 */
+	color: rgba(0, 0, 0, 0.3) !important;
+  font-size: 16px !important;
+}
